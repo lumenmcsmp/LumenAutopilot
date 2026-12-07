@@ -22,6 +22,16 @@ import net.minecraft.network.chat.Component;
 public final class OptionsScreen {
     private static final String K = "config.elytraautopilot.";
 
+    /**
+     * The settings screen most recently opened, so the InvMove module can tell it
+     * apart from other LeivurUI screens.
+     */
+    private static Screen current;
+
+    public static boolean isCurrent(Screen screen) {
+        return screen != null && screen == current;
+    }
+
     private OptionsScreen() {
     }
 
@@ -95,6 +105,10 @@ public final class OptionsScreen {
                 ModConfig.elytraAutoSwapDefault);
         toggle(b, "flightprofile.cameraDecoupled", () -> c.cameraDecoupled, v -> c.cameraDecoupled = v,
                 ModConfig.cameraDecoupledDefault);
+        toggle(b, "flightprofile.thirdPersonOnAutoflight", () -> c.thirdPersonOnAutoflight,
+                v -> c.thirdPersonOnAutoflight = v, ModConfig.thirdPersonOnAutoflightDefault);
+        toggle(b, "flightprofile.rocketsWithGuiOpen", () -> c.rocketsWithGuiOpen, v -> c.rocketsWithGuiOpen = v,
+                ModConfig.rocketsWithGuiOpenDefault);
 
         b.section(text(K + "mode"));
         b.choice(Component.translatable(K + "mode.flightMode"), List.of(FlightMode.values()), () -> c.flightMode,
@@ -134,7 +148,9 @@ public final class OptionsScreen {
         decimal(b, "advanced.pullDownSpeed", () -> c.pullDownSpeed, v -> c.pullDownSpeed = v,
                 ModConfig.pullDownSpeedDefault);
 
-        return b.build(parent);
+        Screen screen = b.build(parent);
+        current = screen;
+        return screen;
     }
 
     /**

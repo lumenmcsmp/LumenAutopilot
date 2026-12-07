@@ -77,6 +77,8 @@ public class ModConfig {
     public static final boolean emergencyLandDefault = true;
     public static final boolean elytraAutoSwapDefault = false;
     public static final boolean cameraDecoupledDefault = false;
+    public static final boolean thirdPersonOnAutoflightDefault = false;
+    public static final boolean rocketsWithGuiOpenDefault = true;
 
     // Strategy mode defaults
     public static final boolean strategyModeDefault = false;
@@ -141,6 +143,12 @@ public class ModConfig {
     public boolean emergencyLand = emergencyLandDefault;
     public boolean elytraAutoSwap = elytraAutoSwapDefault;
     public boolean cameraDecoupled = cameraDecoupledDefault;
+    public boolean thirdPersonOnAutoflight = thirdPersonOnAutoflightDefault;
+    /**
+     * Keep firing rockets while an inventory-style screen is open (movement-in-GUI
+     * mods). Text screens always block.
+     */
+    public boolean rocketsWithGuiOpen = rocketsWithGuiOpenDefault;
 
     // Strategy mode values
     public boolean strategyMode = strategyModeDefault;

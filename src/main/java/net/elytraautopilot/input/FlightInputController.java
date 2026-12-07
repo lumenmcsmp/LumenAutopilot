@@ -211,6 +211,9 @@ public final class FlightInputController {
      * flight keeps going with movement-in-GUI mods (InvMove).
      */
     private static boolean blocksUse(net.minecraft.client.gui.screens.Screen screen) {
+        if (screen != null && !net.elytraautopilot.config.ModConfig.INSTANCE.rocketsWithGuiOpen) {
+            return true;
+        }
         return screen != null && (screen instanceof net.minecraft.client.gui.screens.ChatScreen
                 || screen instanceof net.minecraft.client.gui.screens.inventory.AbstractSignEditScreen
                 || screen instanceof net.minecraft.client.gui.screens.inventory.BookEditScreen

@@ -85,6 +85,10 @@
   "config.elytraautopilot.flightprofile.emergencyLand.desc": "启用紧急降落模式",
   "config.elytraautopilot.flightprofile.cameraDecoupled": "镜头解绑",
   "config.elytraautopilot.flightprofile.cameraDecoupled.desc": "自动驾驶时镜头与飞行控制解绑，让你可以自由观察",
+  "config.elytraautopilot.flightprofile.thirdPersonOnAutoflight": "自动驾驶时第三人称",
+  "config.elytraautopilot.flightprofile.thirdPersonOnAutoflight.desc": "自动驾驶开始时切换到第三人称，结束后恢复之前的视角",
+  "config.elytraautopilot.flightprofile.rocketsWithGuiOpen": "打开界面时继续发射火箭",
+  "config.elytraautopilot.flightprofile.rocketsWithGuiOpen.desc": "自动驾驶时，打开物品栏界面仍继续发射火箭（配合界面内移动模组）。文本界面始终会暂停",
   "config.elytraautopilot.strategy": "策略模式",
   "config.elytraautopilot.strategy.strategyMode": "策略飞行模式",
   "config.elytraautopilot.strategy.strategyMode.desc": "使用预计算俯仰波形替代经典速度滞回控制器。爬升和巡航阶段根据高度自动切换。",
@@ -155,5 +159,7 @@
   "text.elytraautopilot.hud.mode": "Mode: ",
   "text.elytraautopilot.fastTravel.noFireworks": "Low on fireworks: continuing in Firework Saving",
   "config.elytraautopilot.mode.fastTravelMinRockets": "Fast Travel minimum rockets",
-  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "If fewer rockets than this are left in your inventory, the flight switches to Firework Saving."
+  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "If fewer rockets than this are left in your inventory, the flight switches to Firework Saving.",
+  "openautopilot.invmove.options": "设置界面",
+  "openautopilot.invmove.hudEditor": "HUD 位置编辑器"
 }

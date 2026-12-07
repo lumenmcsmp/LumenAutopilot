@@ -87,6 +87,10 @@
   "config.elytraautopilot.flightprofile.elytraAutoSwap.desc": "Equipa los élitros (cambiándolos por la pechera) cuando hacés doble salto para planear",
   "config.elytraautopilot.flightprofile.cameraDecoupled": "Cámara desacoplada",
   "config.elytraautopilot.flightprofile.cameraDecoupled.desc": "Desacopla la cámara del control de vuelo durante el piloto automático, para mirar libremente",
+  "config.elytraautopilot.flightprofile.thirdPersonOnAutoflight": "Tercera persona al volar solo",
+  "config.elytraautopilot.flightprofile.thirdPersonOnAutoflight.desc": "Cambia a tercera persona cuando arranca el vuelo automático y vuelve a tu vista anterior cuando termina",
+  "config.elytraautopilot.flightprofile.rocketsWithGuiOpen": "Cohetes con GUI abierta",
+  "config.elytraautopilot.flightprofile.rocketsWithGuiOpen.desc": "Sigue tirando cohetes en vuelo automático con el inventario abierto (para mods que dejan moverte en la GUI). Las pantallas de texto siempre lo frenan",
   "config.elytraautopilot.flightprofile.elytraReplaceDurability": "Reemplazar élitros con durabilidad",
   "config.elytraautopilot.flightprofile.elytraReplaceDurability.desc": "Con qué durabilidad los élitros se consideran inservibles y se reemplazan o se fuerza el aterrizaje, si está activado",
   "config.elytraautopilot.strategy": "Modo Estrategia",
@@ -159,5 +163,7 @@
   "text.elytraautopilot.hud.mode": "Modo: ",
   "text.elytraautopilot.fastTravel.noFireworks": "Quedan pocos cohetes: sigue en Ahorro de cohetes",
   "config.elytraautopilot.mode.fastTravelMinRockets": "Cohetes mínimos de viaje rápido",
-  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "Si en el inventario quedan menos cohetes que esta cantidad, el vuelo pasa a Ahorro de cohetes."
+  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "Si en el inventario quedan menos cohetes que esta cantidad, el vuelo pasa a Ahorro de cohetes.",
+  "openautopilot.invmove.options": "Pantalla de ajustes",
+  "openautopilot.invmove.hudEditor": "Editor de posición del HUD"
 }

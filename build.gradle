@@ -33,6 +33,11 @@ repositories {
         name = "Modrinth"
         url = "https://api.modrinth.com/maven"
     }
+    maven {
+        name = "Shedaniel"
+        url = "https://maven.shedaniel.me/"
+        content { includeGroupAndSubgroups("me.shedaniel") }
+    }
     mavenCentral()
 }
 
@@ -48,6 +53,10 @@ dependencies {
     runtimeOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
 
     compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
+
+    // InvMove is optional at runtime; only touched through compat/InvMoveCompat (its module API mentions Cloth Config types).
+    compileOnly "maven.modrinth:invmove:${project.invmove_version}"
+    compileOnly "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 
     // OpenWaypoints is optional at runtime; its API is only touched through waypoints/integration/OpenWaypointsBridge.
     // The jar is kept in libs/ so CI and fresh clones build without a local Maven install.

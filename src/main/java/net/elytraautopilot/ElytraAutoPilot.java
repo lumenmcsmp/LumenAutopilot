@@ -44,6 +44,7 @@ public class ElytraAutoPilot implements ClientModInitializer {
     public static Minecraft minecraftClient;
     public static boolean calculateHud;
     public static boolean autoFlight;
+    private static final net.elytraautopilot.utils.CameraSwitcher cameraSwitcher = new net.elytraautopilot.utils.CameraSwitcher();
     private static final int TAKEOFF_COOLDOWN_TICKS = 5;
     private static int takeoffCooldown = 0;
     private static boolean onTakeoff;
@@ -116,6 +117,17 @@ public class ElytraAutoPilot implements ClientModInitializer {
         });
 
         ClientTickEvents.END_CLIENT_TICK.register(e -> this.onClientTick());
+        // Registered after onClientTick so it sees this tick's final autoFlight value.
+        ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+            if (mc.player == null) {
+                cameraSwitcher.reset();
+                return;
+            }
+            var next = cameraSwitcher.tick(autoFlight, ModConfig.INSTANCE.thirdPersonOnAutoflight,
+                    mc.options.getCameraType());
+            if (next != null)
+                mc.options.setCameraType(next);
+        });
 
         ClientCommands.register(minecraftClient);
     }

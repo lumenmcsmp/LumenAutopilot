@@ -37,6 +37,9 @@
     "modmenu": [
       "net.elytraautopilot.config.ModMenuIntegration"
     ],
+    "invmove": [
+      "net.elytraautopilot.compat.InvMoveCompat"
+    ],
     "openwaypoints:flight": [
       "net.elytraautopilot.waypoints.integration.OpenWaypointsFlight"
     ]
@@ -53,6 +56,7 @@
   },
   "suggests": {
     "modmenu": "*",
+    "invmove": "*",
     "openwaypoints": ">=1.8.0"
   },
   "custom": {

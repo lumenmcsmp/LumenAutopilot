@@ -87,6 +87,10 @@
   "config.elytraautopilot.flightprofile.elytraAutoSwap.desc": "Automatically equip the elytra (swapping out the chestplate) when you double jump to glide",
   "config.elytraautopilot.flightprofile.cameraDecoupled": "Camera Decoupled",
   "config.elytraautopilot.flightprofile.cameraDecoupled.desc": "Decouple camera from flight control during autopilot, allowing free look",
+  "config.elytraautopilot.flightprofile.thirdPersonOnAutoflight": "Third Person on Autoflight",
+  "config.elytraautopilot.flightprofile.thirdPersonOnAutoflight.desc": "Switch to third person when auto flight starts and go back to your previous view when it ends",
+  "config.elytraautopilot.flightprofile.rocketsWithGuiOpen": "Rockets With GUI Open",
+  "config.elytraautopilot.flightprofile.rocketsWithGuiOpen.desc": "Keep firing rockets during auto flight while an inventory screen is open (for movement-in-GUI mods). Text screens always pause it",
   "config.elytraautopilot.flightprofile.elytraReplaceDurability": "Elytra replace at durability",
   "config.elytraautopilot.flightprofile.elytraReplaceDurability.desc": "At which durability an elytra is considered unusable and will either be replaced or forcelanded if enabled",
   "config.elytraautopilot.strategy": "Strategy Mode",
@@ -159,5 +163,7 @@
   "text.elytraautopilot.hud.mode": "Mode: ",
   "text.elytraautopilot.fastTravel.noFireworks": "Low on fireworks: continuing in Firework Saving",
   "config.elytraautopilot.mode.fastTravelMinRockets": "Fast Travel minimum rockets",
-  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "If fewer rockets than this are left in your inventory, the flight switches to Firework Saving."
+  "config.elytraautopilot.mode.fastTravelMinRockets.desc": "If fewer rockets than this are left in your inventory, the flight switches to Firework Saving.",
+  "openautopilot.invmove.options": "Settings screen",
+  "openautopilot.invmove.hudEditor": "HUD position editor"
 }
