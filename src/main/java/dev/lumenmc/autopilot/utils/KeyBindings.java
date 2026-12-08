@@ -101,16 +101,16 @@ public class KeyBindings {
 
         final String key = "key." + modid + ".toggle";
 
-        landBinding = new KeyMapping("key." + modid + ".land", InputConstants.Type.KEYBOARD, InputConstants.KEY_RSHIFT,
-                CATEGORY);
+        landBinding = new KeyMapping("key." + modid + ".land", InputConstants.Type.KEYBOARD,
+                InputConstants.UNKNOWN.getValue(), CATEGORY);
 
         takeoffBinding = new KeyMapping("key." + modid + ".takeoff", InputConstants.Type.KEYBOARD,
-                InputConstants.KEY_RALT, CATEGORY);
+                InputConstants.UNKNOWN.getValue(), CATEGORY);
 
-        cancelBinding = new KeyMapping("key." + modid + ".cancel", InputConstants.Type.KEYBOARD, InputConstants.KEY_R,
-                CATEGORY);
+        cancelBinding = new KeyMapping("key." + modid + ".cancel", InputConstants.Type.KEYBOARD,
+                InputConstants.UNKNOWN.getValue(), CATEGORY);
 
-        configBinding = new KeyMapping(key, InputConstants.Type.KEYBOARD, InputConstants.KEY_G, CATEGORY);
+        configBinding = new KeyMapping(key, InputConstants.Type.KEYBOARD, InputConstants.UNKNOWN.getValue(), CATEGORY);
 
         KeyMappingHelper.registerKeyMapping(configBinding);
         KeyMappingHelper.registerKeyMapping(landBinding);

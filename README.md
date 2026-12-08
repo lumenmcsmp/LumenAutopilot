@@ -12,7 +12,7 @@ This is a fork of MBrinks2239's fork of TheMegax's implementation of the mod. Ho
 Here is the link to TheMegax's mod page: [https://www.curseforge.com/minecraft/mc-mods/elytra-autopilot](https://www.curseforge.com/minecraft/mc-mods/elytra-autopilot).
 
 ## How to Use
-Press the assigned key (default "R") while flying at a sufficient altitude to enable 'Auto Flight'. In Auto Flight mode, the mod will adjust your pitch between ascending and descending, resulting in a net altitude gain.
+Press the assigned key (assign it in Controls) while flying at a sufficient altitude to enable 'Auto Flight'. In Auto Flight mode, the mod will adjust your pitch between ascending and descending, resulting in a net altitude gain.
 
 To open the config screen and enable Mod Menu, go into the mod menu and open the configuration screen there. 
 
@@ -66,6 +66,8 @@ LumenAutopilot reads your waypoints through the small public API of LumenWaypoin
 - Mod id `lumenautopilot` (conflicts with the original `elytraautopilot` and the old `openautopilot`, and is marked as breaking both).
 
 ## Changelog
+### 1.7.1
+Keybinds are now unbound by default; assign them in Controls.
 ### 1.7.0
 Renamed from OpenAutopilot (mod id `openautopilot`) to LumenAutopilot. Java package is now `dev.lumenmc.autopilot`; depends on LumenUI 0.3.0 and LumenWaypoints 1.11.0 (optional). The settings file moves to `config/lumenautopilot.json`: the old `fabric-elytra-autopilot.json` is copied once on first start and left in place. Translation and keybind ids changed namespace, so custom key bindings reset and saved LumenUI button positions are lost. Report issues to the new repo URL after the repo rename.
 
