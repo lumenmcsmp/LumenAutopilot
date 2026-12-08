@@ -5,7 +5,7 @@ plugins {
     id 'com.diffplug.spotless' version '7.0.3'
 }
 
-version = project.mod_version
+version = "${project.mod_version}+${project.minecraft_version}"
 group = project.maven_group
 
 base {
@@ -48,9 +48,9 @@ dependencies {
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    // LeivurUI: the jar lives in libs/ (gitignored, never committed), same as OpenWaypoints below.
-    compileOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
-    runtimeOnly files("libs/leivurui-${project.leivurui_version}+26.3.jar")
+    // LumenUI: the jar lives in libs/ (gitignored, never committed), same as LumenWaypoints below.
+    compileOnly files("libs/lumenui-${project.lumenui_version}+26.3.jar")
+    runtimeOnly files("libs/lumenui-${project.lumenui_version}+26.3.jar")
 
     compileOnly "maven.modrinth:modmenu:${project.modmenu_version}"
 
@@ -58,9 +58,9 @@ dependencies {
     compileOnly "maven.modrinth:invmove:${project.invmove_version}"
     compileOnly "me.shedaniel.cloth:cloth-config-fabric:${project.cloth_config_version}"
 
-    // OpenWaypoints is optional at runtime; its API is only touched through waypoints/integration/OpenWaypointsBridge.
+    // LumenWaypoints is optional at runtime; its API is only touched through waypoints/integration/LumenWaypointsBridge.
     // The jar is kept in libs/ so CI and fresh clones build without a local Maven install.
-    compileOnly files("libs/openwaypoints-${project.openwaypoints_version}.jar")
+    compileOnly files("libs/lumenwaypoints-${project.lumenwaypoints_version}.jar")
 
     testImplementation platform("org.junit:junit-bom:5.11.4")
     testImplementation "org.junit.jupiter:junit-jupiter"

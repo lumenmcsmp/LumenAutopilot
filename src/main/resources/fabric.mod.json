@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "openautopilot",
+  "id": "lumenautopilot",
   "version": "${version}",
-  "name": "OpenAutopilot",
-  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your OpenWaypoints waypoints with /autopilot.\n\nReport issues to: https://github.com/lumenmcsmp/OpenAutopilot/issues",
+  "name": "LumenAutopilot",
+  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your LumenWaypoints waypoints with /autopilot.\n\nReport issues to: https://github.com/lumenmcsmp/LumenAutopilot/issues",
   "authors": [
     "Cookie_n00b",
     "RazrCraft",
@@ -12,9 +12,9 @@
     "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/lumenmcsmp/OpenAutopilot",
-    "sources": "https://github.com/lumenmcsmp/OpenAutopilot",
-    "issues": "https://github.com/lumenmcsmp/OpenAutopilot/issues"
+    "homepage": "https://github.com/lumenmcsmp/LumenAutopilot",
+    "sources": "https://github.com/lumenmcsmp/LumenAutopilot",
+    "issues": "https://github.com/lumenmcsmp/LumenAutopilot/issues"
   },
   "contributors": [
     "401U",
@@ -28,36 +28,36 @@
     "xianhongtao"
   ],
   "license": "GPL-3.0-only",
-  "icon": "assets/elytraautopilot/icon.png",
+  "icon": "assets/lumenautopilot/icon.png",
   "environment": "client",
   "entrypoints": {
     "client": [
-      "net.elytraautopilot.ElytraAutoPilot"
+      "dev.lumenmc.autopilot.LumenAutopilot"
     ],
     "modmenu": [
-      "net.elytraautopilot.config.ModMenuIntegration"
+      "dev.lumenmc.autopilot.config.ModMenuIntegration"
     ],
     "invmove": [
-      "net.elytraautopilot.compat.InvMoveCompat"
+      "dev.lumenmc.autopilot.compat.InvMoveCompat"
     ],
-    "openwaypoints:flight": [
-      "net.elytraautopilot.waypoints.integration.OpenWaypointsFlight"
+    "lumenwaypoints:flight": [
+      "dev.lumenmc.autopilot.waypoints.integration.LumenWaypointsFlight"
     ]
   },
   "mixins": [
-    "elytraautopilot.mixins.json"
+    "lumenautopilot.mixins.json"
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "fabric-api": "*",
     "minecraft": ">=26.3",
     "java": ">=25",
-    "leivurui": ">=0.1.8"
+    "lumenui": ">=0.3.0"
   },
   "suggests": {
     "modmenu": "*",
     "invmove": "*",
-    "openwaypoints": ">=1.8.0"
+    "lumenwaypoints": ">=1.11.0"
   },
   "custom": {
     "modmenu": {
@@ -65,6 +65,7 @@
     }
   },
   "breaks": {
-    "elytraautopilot": "*"
+    "elytraautopilot": "*",
+    "openautopilot": "*"
   }
 }
