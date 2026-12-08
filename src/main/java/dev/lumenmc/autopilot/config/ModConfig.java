@@ -1,11 +1,8 @@
 package dev.lumenmc.autopilot.config;
 
-import java.io.BufferedReader;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.nio.charset.StandardCharsets;
@@ -189,14 +186,11 @@ public class ModConfig {
 
     private static ModConfig loadConfig(File file) {
         ModConfig config = null;
+        boolean unreadable = false;
 
         if (file.exists()) {
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
-                config = GSON.fromJson(reader, ModConfig.class);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
+            config = ConfigMigration.readOrKeepBroken(file.toPath(), GSON, ModConfig.class);
+            unreadable = config == null;
         }
 
         if (config == null) {
@@ -216,7 +210,10 @@ public class ModConfig {
             config.flightMode = ModConfig.flightModeDefault;
         }
 
-        config.saveConfig(file);
+        // Never write defaults over a file the player still has to fix
+        if (!unreadable) {
+            config.saveConfig(file);
+        }
         return config;
     }
 }

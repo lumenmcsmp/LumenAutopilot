@@ -66,6 +66,14 @@ LumenAutopilot reads your waypoints through the small public API of LumenWaypoin
 - Mod id `lumenautopilot` (conflicts with the original `elytraautopilot` and the old `openautopilot`, and is marked as breaking both).
 
 ## Changelog
+### 1.7.2
+- Fix: a pending destination no longer survives a cancelled or aborted take-off, death or leaving the world, so a later take-off cannot head to old coordinates
+- Fix: a take-off in progress stops if you die, respawn or change world
+- Fix: a mistyped landing sound id crashed the game at the moment of landing
+- Fix: crash with *Ground check ticks* above 1200
+- Fix: a broken settings file crashed the game on start (now left alone, with a copy in `.broken`)
+- Fix: with *Elytra auto swap* on, take-off was refused when the only elytra was already equipped
+- The third person camera is given back when leaving the world; "Ready" in the HUD is translated
 ### 1.7.1
 Keybinds are now unbound by default; assign them in Controls.
 ### 1.7.0

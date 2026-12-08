@@ -27,7 +27,8 @@ public class KeyBindings {
      * key or mouse button presses that reach game input.
      */
     public static void onKeyPressed(InputConstants.Key key) {
-        if (configBinding == null)
+        // A key the game cannot name would otherwise match every unbound binding
+        if (configBinding == null || InputConstants.UNKNOWN.equals(key))
             return;
         if (configBinding.matches(key))
             configPressed = true;

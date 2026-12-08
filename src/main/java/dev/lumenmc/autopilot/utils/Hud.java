@@ -39,6 +39,14 @@ public class Hud {
         _tick++;
     }
 
+    /**
+     * Ticks between samples. The speed history holds 1200 ticks, so more than that
+     * would leave it empty.
+     */
+    static int sampleInterval(int configured) {
+        return Math.max(1, Math.min(1200, configured));
+    }
+
     public static void drawHud(Player player) {
         // If GUI is disabled, clear everything
         if (!ModConfig.INSTANCE.showGui) {
@@ -47,7 +55,7 @@ public class Hud {
         }
 
         double altitude = player.position().y;
-        int gticks = Math.max(1, ModConfig.INSTANCE.groundCheckTicks);
+        int gticks = sampleInterval(ModConfig.INSTANCE.groundCheckTicks);
 
         if (_tick >= gticks) {
             _index++;
@@ -183,9 +191,11 @@ public class Hud {
 
             if (ModConfig.INSTANCE.showHeightReq) {
                 boolean ready = groundheight > ModConfig.INSTANCE.minHeight;
-                String req = ready ? "Ready" : String.valueOf(Math.round(ModConfig.INSTANCE.minHeight - groundheight));
+                Component req = ready
+                        ? Component.translatable("text.lumenautopilot.hud.ready")
+                        : Component.literal(String.valueOf(Math.round(ModConfig.INSTANCE.minHeight - groundheight)));
                 lines.add(Component.translatable("text.lumenautopilot.hud.neededHeight").withStyle(ChatFormatting.AQUA)
-                        .append(Component.literal(req).withStyle(ready ? ChatFormatting.GREEN : ChatFormatting.RED)));
+                        .append(req.copy().withStyle(ready ? ChatFormatting.GREEN : ChatFormatting.RED)));
             }
 
             if (ModConfig.INSTANCE.showSpeed) {

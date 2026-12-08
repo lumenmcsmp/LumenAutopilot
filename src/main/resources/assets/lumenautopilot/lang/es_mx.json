@@ -132,6 +132,7 @@
   "text.lumenautopilot.hud.false": "Desactivado",
   "text.lumenautopilot.hud.altitude": "Altitud : %s",
   "text.lumenautopilot.hud.heightFromGround": "Altitud del suelo : %s",
+  "text.lumenautopilot.hud.ready": "Listo",
   "text.lumenautopilot.hud.neededHeight": "Altura necesaria : ",
   "text.lumenautopilot.hud.speed": "Velocidad : %s m/s",
   "text.lumenautopilot.hud.calculating": "Calculando...",

@@ -98,6 +98,12 @@ public class LumenAutopilot implements ClientModInitializer {
     private static boolean fastTravelRocketsWanted = false;
     private static final double FAST_TRAVEL_NO_ROCKET_DISTANCE = 150;
 
+    /**
+     * The player the current flight belongs to; a respawn or another world gives a
+     * new one.
+     */
+    private static LocalPlayer flightPlayer;
+
     @Override
     public void onInitializeClient() {
         minecraftClient = Minecraft.getInstance();
@@ -120,6 +126,9 @@ public class LumenAutopilot implements ClientModInitializer {
         // Registered after onClientTick so it sees this tick's final autoFlight value.
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player == null) {
+                var restore = cameraSwitcher.tick(false, false, mc.options.getCameraType());
+                if (restore != null)
+                    mc.options.setCameraType(restore);
                 cameraSwitcher.reset();
                 return;
             }
@@ -141,14 +150,16 @@ public class LumenAutopilot implements ClientModInitializer {
         if (!onTakeoff) {
             if (player != null) {
                 if (ModConfig.INSTANCE.elytraAutoSwap) {
-                    int elytraSlot = getElytraIndex(player);
-                    if (elytraSlot == -100) {
+                    ItemStack worn = ElytraManager.getChestplateSlot(player);
+                    boolean wornIsGood = worn.is(Items.ELYTRA)
+                            && worn.getMaxDamage() - worn.getDamageValue() > ModConfig.INSTANCE.elytraReplaceDurability;
+                    // An elytra already on is enough: no spare is needed to take off with it
+                    if (!wornIsGood && !equipElytra(player) && !worn.is(Items.ELYTRA)) {
                         player.sendOverlayMessage(
                                 Component.translatable("text." + MODID + ".takeoffFail.noElytraInInventory")
                                         .withStyle(ChatFormatting.RED));
                         return;
                     }
-                    equipElytra(player);
                 } else {
                     ItemStack itemStack = ElytraManager.getChestplateSlot(player);
 
@@ -237,6 +248,37 @@ public class LumenAutopilot implements ClientModInitializer {
         doGlide = true;
     }
 
+    /**
+     * Forgets everything about the current take-off / flight, including a pending
+     * destination. Plain state only; keys and items are handled by the caller.
+     */
+    static void clearFlightIntent() {
+        autoFlight = false;
+        onTakeoff = false;
+        takeoffCooldown = 0;
+        isChained = false;
+        isflytoActive = false;
+        landAtDestination = false;
+        forceLand = false;
+        isLanding = false;
+        fastTravelFallback = false;
+        fastTravelRocketsWanted = false;
+    }
+
+    /**
+     * A landing sound from the config; a mistyped id is silently skipped instead of
+     * crashing mid-air.
+     */
+    public static Identifier landingSound(String id) {
+        return id == null || id.isBlank() ? null : Identifier.tryParse(id);
+    }
+
+    public static void playLandingSound(Player player) {
+        Identifier id = landingSound(ModConfig.INSTANCE.playSoundOnLanding);
+        if (id != null)
+            player.playSound(SoundEvent.createVariableRangeEvent(id), 1.3f, 1f);
+    }
+
     private static void completeTakeoff(LocalPlayer player) {
         onTakeoff = false;
         FlightInputController.reset();
@@ -263,6 +305,8 @@ public class LumenAutopilot implements ClientModInitializer {
     private static void abortTakeoff(LocalPlayer player) {
         onTakeoff = false;
         takeoffCooldown = 0;
+        isChained = false;
+        landAtDestination = false;
         FlightInputController.reset();
         player.sendOverlayMessage(
                 Component.translatable("text.lumenautopilot.takeoffAbort.noFirework").withStyle(ChatFormatting.RED));
@@ -351,9 +395,7 @@ public class LumenAutopilot implements ClientModInitializer {
                     if (distance < 20) {
                         minecraftClient.player.sendOverlayMessage(
                                 Component.translatable("text.lumenautopilot.landing").withStyle(ChatFormatting.BLUE));
-                        SoundEvent soundEvent = SoundEvent
-                                .createVariableRangeEvent(Identifier.parse(ModConfig.INSTANCE.playSoundOnLanding));
-                        player.playSound(soundEvent, 1.3f, 1f);
+                        playLandingSound(player);
                         isLanding = true;
                     }
                 }
@@ -400,11 +442,20 @@ public class LumenAutopilot implements ClientModInitializer {
         LocalPlayer player = minecraftClient.player;
 
         if (player == null) {
-            autoFlight = false;
-            onTakeoff = false;
-            takeoffCooldown = 0;
+            clearFlightIntent();
+            flightPlayer = null;
+            ElytraManager.autoSwapIsActive = false;
+            FireworkHelper.clearRestore();
             FlightInputController.reset();
             return;
+        }
+
+        // Died, respawned or changed world: nothing of the old flight may carry over
+        if (player != flightPlayer || !player.isAlive()) {
+            flightPlayer = player;
+            clearFlightIntent();
+            FireworkHelper.clearRestore();
+            FlightInputController.reset();
         }
 
         if (player.isFallFlying())
@@ -542,6 +593,8 @@ public class LumenAutopilot implements ClientModInitializer {
             if (onTakeoff) {
                 onTakeoff = false;
                 takeoffCooldown = 0;
+                isChained = false;
+                landAtDestination = false;
                 FlightInputController.reset();
                 doGlide = true;
             } else {
@@ -552,9 +605,7 @@ public class LumenAutopilot implements ClientModInitializer {
         if (KeyBindings.consumeLandPress() && autoFlight) {
             player.sendOverlayMessage(
                     Component.translatable("text.lumenautopilot.landing").withStyle(ChatFormatting.BLUE));
-            SoundEvent soundEvent = SoundEvent
-                    .createVariableRangeEvent(Identifier.parse(ModConfig.INSTANCE.playSoundOnLanding));
-            player.playSound(soundEvent, 1.3f, 1f);
+            playLandingSound(player);
             FlightInputController.reset();
             forceLand = true;
         }

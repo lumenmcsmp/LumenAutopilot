@@ -128,6 +128,7 @@
   "text.lumenautopilot.hud.false": "否",
   "text.lumenautopilot.hud.altitude": "高度: %s",
   "text.lumenautopilot.hud.heightFromGround": "离地高度: %s",
+  "text.lumenautopilot.hud.ready": "就绪",
   "text.lumenautopilot.hud.neededHeight": "所需高度: ",
   "text.lumenautopilot.hud.speed": "速度: %s m/s",
   "text.lumenautopilot.hud.calculating": "计算中...",

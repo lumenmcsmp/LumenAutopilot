@@ -132,6 +132,7 @@
   "text.lumenautopilot.hud.false": "False",
   "text.lumenautopilot.hud.altitude": "Altitude : %s",
   "text.lumenautopilot.hud.heightFromGround": "Height from ground : %s",
+  "text.lumenautopilot.hud.ready": "Ready",
   "text.lumenautopilot.hud.neededHeight": "Needed height : ",
   "text.lumenautopilot.hud.speed": "Speed : %s m/s",
   "text.lumenautopilot.hud.calculating": "Calculating...",

@@ -17,8 +17,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.sounds.SoundEvent;
 
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
@@ -204,9 +202,7 @@ public class ClientCommands {
         if (player == null)
             return 0;
         player.sendOverlayMessage(Component.translatable("text.lumenautopilot.landing").withStyle(ChatFormatting.BLUE));
-        SoundEvent soundEvent = SoundEvent
-                .createVariableRangeEvent(Identifier.parse(ModConfig.INSTANCE.playSoundOnLanding));
-        player.playSound(soundEvent, 1.3f, 1f);
+        LumenAutopilot.playLandingSound(player);
         FlightInputController.reset();
         LumenAutopilot.forceLand = true;
         return 1;
