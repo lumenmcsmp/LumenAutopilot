@@ -2,9 +2,9 @@
 
 ![OpenAutopilot](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/LeivurGargiulo/OpenAutopilot/issues
+**Report issues to:** https://github.com/lumenmcsmp/OpenAutopilot/issues
 
-**This mod requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) and [LeivurUI](https://github.com/LeivurGargiulo/LeivurUI).** Mod Menu is optional (settings also open with the toggle key when not flying).
+**This mod requires [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) and [LeivurUI](https://github.com/lumenmcsmp/LeivurUI).** Mod Menu is optional (settings also open with the toggle key when not flying).
 ***
 
 This is a fork of MBrinks2239's fork of TheMegax's implementation of the mod. However, TheMegax quit the project. HumanoidSandvichDispenser and R4z0rX contributed to the 1.20 implementation. Many people were involved, so check the mod author list for a full list of contributors.
@@ -29,7 +29,7 @@ Enable **Camera Decoupled** in the config to look around freely while Auto Fligh
 The free camera overrides the camera rotation directly (`Camera.alignWithEntity` → `Camera.setRotation`), so it stays rock solid instead of having to fight Minecraft's per-tick rotation interpolation. Your player rotation is never touched, which means flight control and the server-side rotation are unaffected by free look.
 
 ## Commands
-Everything lives under `/autopilot`. A waypoint name is any waypoint of your current dimension from [OpenWaypoints](https://github.com/LeivurGargiulo/OpenWaypoints) (tab-completion lists them; use quotes for names with spaces). Coordinates always work, with or without OpenWaypoints.
+Everything lives under `/autopilot`. A waypoint name is any waypoint of your current dimension from [OpenWaypoints](https://github.com/lumenmcsmp/OpenWaypoints) (tab-completion lists them; use quotes for names with spaces). Coordinates always work, with or without OpenWaypoints.
 
 ### /autopilot flyto
 **Syntax:** `/autopilot flyto <waypoint>` or `/autopilot flyto X Z`

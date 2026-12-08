@@ -3,18 +3,18 @@
   "id": "openautopilot",
   "version": "${version}",
   "name": "OpenAutopilot",
-  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your OpenWaypoints waypoints with /autopilot.\n\nReport issues to: https://github.com/LeivurGargiulo/OpenAutopilot/issues",
+  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your OpenWaypoints waypoints with /autopilot.\n\nReport issues to: https://github.com/lumenmcsmp/OpenAutopilot/issues",
   "authors": [
     "Cookie_n00b",
     "RazrCraft",
     "TheMegax",
     "simonlourson",
-    "LeivurGargiulo"
+    "LumenMC"
   ],
   "contact": {
-    "homepage": "https://github.com/LeivurGargiulo/OpenAutopilot",
-    "sources": "https://github.com/LeivurGargiulo/OpenAutopilot",
-    "issues": "https://github.com/LeivurGargiulo/OpenAutopilot/issues"
+    "homepage": "https://github.com/lumenmcsmp/OpenAutopilot",
+    "sources": "https://github.com/lumenmcsmp/OpenAutopilot",
+    "issues": "https://github.com/lumenmcsmp/OpenAutopilot/issues"
   },
   "contributors": [
     "401U",
