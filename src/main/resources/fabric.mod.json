@@ -3,7 +3,7 @@
   "id": "lumenautopilot",
   "version": "${version}",
   "name": "LumenAutopilot",
-  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your LumenWaypoints waypoints with /autopilot.\n\nReport issues to: https://github.com/lumenmcsmp/LumenAutopilot/issues",
+  "description": "Automatic elytra flight with minimal use of fireworks. Fly to your LumenWaypoints waypoints with /lumenautopilot.\n\nReport issues to: https://github.com/lumenmcsmp/LumenAutopilot/issues",
   "authors": [
     "Cookie_n00b",
     "RazrCraft",

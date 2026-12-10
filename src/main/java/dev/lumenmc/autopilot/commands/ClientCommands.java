@@ -22,12 +22,12 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 /**
- * All commands live under {@code /autopilot}:
+ * All commands live under {@code /lumenautopilot}:
  * <ul>
- * <li>{@code /autopilot flyto <waypoint | X Z>}</li>
- * <li>{@code /autopilot takeoff [waypoint | X Z]}</li>
- * <li>{@code /autopilot land}</li>
- * <li>{@code /autopilot mode <saving|fast>}</li>
+ * <li>{@code /lumenautopilot flyto <waypoint | X Z>}</li>
+ * <li>{@code /lumenautopilot takeoff [waypoint | X Z]}</li>
+ * <li>{@code /lumenautopilot land}</li>
+ * <li>{@code /lumenautopilot mode <saving|fast>}</li>
  * </ul>
  * Waypoint names come from LumenWaypoints (optional); coordinates always work.
  */
@@ -37,7 +37,7 @@ public class ClientCommands {
     public static void register(Minecraft minecraftClient) {
         ClientCommandRegistrationCallback.EVENT
                 .register((dispatcher,
-                        registryAccess) -> dispatcher.register(literal("autopilot")
+                        registryAccess) -> dispatcher.register(literal("lumenautopilot")
                                 .then(literal("flyto")
                                         .then(argument("Name", StringArgumentType.string())
                                                 .suggests(new WaypointSuggestionProvider()).executes(
