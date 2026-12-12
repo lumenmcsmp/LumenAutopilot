@@ -22,12 +22,12 @@ import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.argument;
 import static net.fabricmc.fabric.api.client.command.v2.ClientCommands.literal;
 
 /**
- * All commands live under {@code /lumenautopilot}:
+ * All commands live under {@code /lumenui autopilot}:
  * <ul>
- * <li>{@code /lumenautopilot flyto <waypoint | X Z>}</li>
- * <li>{@code /lumenautopilot takeoff [waypoint | X Z]}</li>
- * <li>{@code /lumenautopilot land}</li>
- * <li>{@code /lumenautopilot mode <saving|fast>}</li>
+ * <li>{@code /lumenui autopilot flyto <waypoint | X Z>}</li>
+ * <li>{@code /lumenui autopilot takeoff [waypoint | X Z]}</li>
+ * <li>{@code /lumenui autopilot land}</li>
+ * <li>{@code /lumenui autopilot mode <saving|fast>}</li>
  * </ul>
  * Waypoint names come from LumenWaypoints (optional); coordinates always work.
  */
@@ -37,7 +37,7 @@ public class ClientCommands {
     public static void register(Minecraft minecraftClient) {
         ClientCommandRegistrationCallback.EVENT
                 .register((dispatcher,
-                        registryAccess) -> dispatcher.register(literal("lumenautopilot")
+                        registryAccess) -> dispatcher.register(literal("lumenui").then(literal("autopilot")
                                 .then(literal("flyto")
                                         .then(argument("Name", StringArgumentType.string())
                                                 .suggests(new WaypointSuggestionProvider()).executes(
@@ -74,7 +74,7 @@ public class ClientCommands {
                                 .then(literal("stop").executes(context -> {
                                     LumenAutopilot.stop();
                                     return 1;
-                                })).then(literal("land").executes(context -> land(minecraftClient)))));
+                                })).then(literal("land").executes(context -> land(minecraftClient))))));
     }
 
     private interface Destination {
